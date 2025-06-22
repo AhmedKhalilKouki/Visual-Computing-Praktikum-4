@@ -68,3 +68,8 @@ else:
     cv2.imshow("Jede 5. Zeile schwarz", img)
     cv2.waitKey(0)
     cv2.destroyAllWindows()
+
+    #7. Speichern des Bildes auf der Festplatte
+    cv2.imwrite("saved_yoshi.png", img)
+
+    print("Das Bild wurde erfolgreich als 'saved_yoshi.png' gespeichert.")
