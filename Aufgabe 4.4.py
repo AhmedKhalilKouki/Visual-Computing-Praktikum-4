@@ -13,3 +13,9 @@ else:
     source_float = source_img.astype(np.float32)/255.0
     target_float = target_img.astype(np.float32)/255.0
     print(".. Bilder erfolgreich in Fließkommazahlen umgewandelt.")
+
+    # -- 2) In den Lab-Farbraum konvertieren
+    source_lab = cv2.cvtColor(source_float, cv2.COLOR_BGR2LAB)
+    target_lab = cv2.cvtColor(target_float, cv2.COLOR_BGR2LAB)
+    print(".. Bilderkonvertierung in Lab erfolgreich.")
+
