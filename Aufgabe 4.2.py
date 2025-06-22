@@ -34,3 +34,28 @@ else:
     cv2.imshow("image (float32)", img_float)
     cv2.waitKey(0)
     cv2.destroyAllWindows()
+
+    #5. Einzeichnen eines roten Quadrats mit 10x10 Pixeln in die Mitte des Bildes.
+    # 1. Bildabmessungen abrufen
+    height, width, channels = img.shape
+
+    # 2. Größe des Quadrats festlegen
+    square_size = 10
+
+    # 3. Mittelpunkt des Bildes berechnen
+    center_x = width // 2
+    center_y = height // 2
+
+    # 4. Die obere linke und untere rechte Ecke des Quadrats bestimmen
+    top_left = (center_x - square_size // 2, center_y - square_size // 2)
+    bottom_right = (center_x + square_size // 2, center_y + square_size // 2)
+
+    # 5. Das rote Quadrat auf das Bild zeichnen
+    #    - Farbe ist (0, 0, 255) für Rot im BGR-Format
+    #    - Dicke ist -1, um das Quadrat auszufüllen
+    cv2.rectangle(img, top_left, bottom_right, (0, 0, 255), -1)
+
+    # Das Ergebnis anzeigen
+    cv2.imshow("Bild mit rotem Quadrat", img)
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
