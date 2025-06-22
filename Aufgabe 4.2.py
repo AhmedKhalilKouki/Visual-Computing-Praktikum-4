@@ -10,9 +10,16 @@ img = cv2.imread("yoshi.png")
 if img is None:
     print("Das Bild konnte nicht geladen werden. Bitte überprüfen, ob das Bild im Verteichnis vorhanden ist.")
 else:
+    #cv2.imshow("image", img)
+    #cv2.waitKey(0)
+    #cv2.destroyAllWindows()
 
-    #2 Ausgabe von die Breite, Höhe und Anzahl der Farbkanäle auf der Konsole
+    #2. Ausgabe von die Breite, Höhe und Anzahl der Farbkanäle auf der Konsole
     height, width, channels = img.shape
     print(f"Bildbreite: {width}")
     print(f"Bildhöhe: {height}")
     print(f"Anzahl der Farbkanäle: {channels}")
+
+    #3. Ändern des Bilddatenformats auf Fließkomma
+    #img_float = img/255 () # Implicit Type Conversion (Most Concise)
+    img_float = img.astype(np.float32)/255
