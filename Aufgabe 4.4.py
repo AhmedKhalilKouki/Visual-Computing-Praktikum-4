@@ -24,3 +24,21 @@ else:
     target_mean, target_std = cv2.meanStdDev(target_lab)
     print("Mittelwerte und Standardabweichungen erfolgreich berechnet.")
 
+    # -- 3) Farbübertragung für jeden Farbkanal (L, a, b)
+
+    result_lab = source_lab.copy()  # Eine Kopie, um das Original-Lab-Bild nicht zu verändern
+
+    # Schleife über die drei Kanäle: 0 (L), 1(a), 2(b)
+    for i in range(3):
+        print(f" - Verarbeite Kanal {i} ...")
+
+        result_lab[:, :, i] = result_lab[:, :, i] - source_mean[i]  # -- 3.i) Mittelwert des Inputs subtrahieren
+
+        result_lab[:, :, i] = result_lab[:, :, i] / source_std[i]   # -- 3.ii) Durch Standardabweichung des Inputs teilen
+
+        result_lab[:, :, i] = result_lab[:, :, i] * target_std[i]   # -- 3.iii) mit Standardabweichung des Targets multiplizieren
+
+        result_lab[:, :, i] = result_lab[:, :, i] + target_mean[i]   # -- 3.iv) Mittelwert des Targets addieren
+
+        print("... Farbübertragung für alle Kanäle abgeschlossen.")
+
