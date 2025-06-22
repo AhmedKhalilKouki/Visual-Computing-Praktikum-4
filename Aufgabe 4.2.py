@@ -36,6 +36,7 @@ else:
     cv2.destroyAllWindows()
 
     #5. Einzeichnen eines roten Quadrats mit 10x10 Pixeln in die Mitte des Bildes.
+
     # 1. Bildabmessungen abrufen
     height, width, channels = img.shape
 
@@ -57,5 +58,13 @@ else:
 
     # Das Ergebnis anzeigen
     cv2.imshow("Bild mit rotem Quadrat", img)
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+
+    #6. Ersetzen jeder 5. Zeile durch schwarze Pixel
+    img[::5, :] = 0
+
+    # Das modifizierte Bild anzeigen
+    cv2.imshow("Jede 5. Zeile schwarz", img)
     cv2.waitKey(0)
     cv2.destroyAllWindows()
