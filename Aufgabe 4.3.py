@@ -13,3 +13,8 @@ if yoshi_img is None or mask_img is None:
     print("Ein oder beide Bilder konnten nicht geladen werden.")
 else:
     print("Yoshi-Bild und Maske erfolgreich geladen.")
+
+    # Übertragen des Bildes vom BGR-Farbraum in den HSV-Farbraum
+    hsv_img = cv2.cvtColor(yoshi_img, cv2.COLOR_BGR2HSV)
+
+    print("Bild erfolgreich in den HSV-Farbraum konvertiert.")
