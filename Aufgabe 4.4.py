@@ -42,3 +42,17 @@ else:
 
         print("... Farbübertragung für alle Kanäle abgeschlossen.")
 
+
+    # -- 4) Zurück in den BGR-Farbraum konvertieren
+    result_bgr = cv2.cvtColor(result_lab, cv2.COLOR_LAB2BGR)
+    result_bgr = np.clip(result_bgr, 0, 1) # Sicherstellen, dass die Werte im gültigen Bereich [0,1] liegen
+    result_uint8 = (result_bgr * 255).astype(np.uint8) # Umwandeln in 8-Bit-Integer [0, 255] zur Anzeige und Speicherung
+
+    # --- Ergebnis anzeigen und speichern ---
+    print("\nZeige Ergebnisse an und speichere 'result.png'.")
+    cv2.imshow("Input", source_img)
+    cv2.imshow("Target", target_img)
+    cv2.imshow("Ergebnis", result_uint8)
+    cv2.imwrite("result.png", result_uint8)
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
