@@ -19,3 +19,8 @@ else:
     target_lab = cv2.cvtColor(target_float, cv2.COLOR_BGR2LAB)
     print(".. Bilderkonvertierung in Lab erfolgreich.")
 
+    # -- Mittelwerte und Standardabweichungen berechnen (Vorbereitung für Aufgabe 3)
+    source_mean, source_std = cv2.meanStdDev(source_lab)
+    target_mean, target_std = cv2.meanStdDev(target_lab)
+    print("Mittelwerte und Standardabweichungen erfolgreich berechnet.")
+
