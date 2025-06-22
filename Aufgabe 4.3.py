@@ -18,3 +18,15 @@ else:
     hsv_img = cv2.cvtColor(yoshi_img, cv2.COLOR_BGR2HSV)
 
     print("Bild erfolgreich in den HSV-Farbraum konvertiert.")
+
+
+    #H-Wert für weiße Pixel in der Maske ändern
+    hsv_img[mask_img == 255,0] = 125  #Ein H-Wert von 120 entspricht in OpenCV einem Blau/Lila-Ton
+
+    # Das Bild wieder in den BGR konvertieren
+    mod_img = cv2.cvtColor(hsv_img, cv2.COLOR_HSV2BGR)
+
+    # Das Bild anzeigen
+    cv2.imshow("Modified image", mod_img)
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
